@@ -27,7 +27,7 @@ export function motor(I, vecini, vazute = []) {
   const optiuni = S => {
     if (S.faza === 'baza') {
       const l = libere(S), departe = l.filter(i => vecini[i].every(v => S.ter[v].o < 0));
-      return departe.length ? departe : l;
+      return departe.length > 2 ? departe : l; // și ultimul jucător are de unde alege
     }
     if (S.faza === 'alege') {
       const l = libere(S), lipite = l.filter(i => vecini[i].some(v => S.ter[v].o === S.cine));

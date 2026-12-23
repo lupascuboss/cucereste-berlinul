@@ -129,7 +129,7 @@ const BARA = '<div class="bara"><i></i></div>';
 
 function alegere() {
   const al = S.cine === locMeu(), p = S.j[S.cine], T = { baza: ['Alege Bezirkul pentru cetatea ta', 'își alege cetatea'], alege: ['Ia un Bezirk liber', 'alege un Bezirk'], atac: ['Pe cine ataci?', 'se pregătește de atac'] }[S.faza];
-  jos.hidden = false; jos.innerHTML = `<div class="cutie"><div class="rand"><h2>${al ? T[0] : `${esc(p.nume)} ${T[1]}`}</h2><span class="ceas"></span></div>${BARA}${al ? `<div class="alegeri">${S.opt.map(t => `<button data-teren="${t}">${NUME[t]}${S.faza === 'atac' ? ` <small>${esc(S.j[S.ter[t].o].nume)}${S.ter[t].b >= 0 ? ', cetate' : ''}</small>` : ''}</button>`).join('')}</div>` : ''}${S.faza === 'atac' ? plan() : ''}</div>`;
+  jos.hidden = false; jos.innerHTML = `<div class="cutie"><div class="rand"><h2>${al ? T[0] : `${esc(p.nume)} ${T[1]}`}</h2><span class="ceas"></span></div>${BARA}${al ? `<div class="alegeri">${S.opt.map(t => `<button data-teren="${t}">${NUME[t].replace(/-.*/, x => `<span class="rest">${x}</span>`)}${S.faza === 'atac' ? ` <small>${esc(S.j[S.ter[t].o].nume)}${S.ter[t].b >= 0 ? ', cetate' : ''}</small>` : ''}</button>`).join('')}</div>` : ''}${S.faza === 'atac' ? plan() : ''}</div>`;
 }
 const capDuel = r => { if (!S.duel) return ''; const { a, d, t } = S.duel, f = i => r ? (r(i) ? 'vesel' : 'trist') : 'lupta'; return `<div class="duel"><div style="${c(a)}">${bust(S.j[a], f(a))}<span>${esc(S.j[a].nume)}<small>atacă ${NUME[t]}</small></span></div><b>vs</b><div style="${c(d)}">${bust(S.j[d], f(d))}<span>${esc(S.j[d].nume)}<small>${S.ter[t].b === d ? 'își apără cetatea' : 'apără'}</small></span></div></div>`; };
 
@@ -174,7 +174,7 @@ function deseneaza() {
   if (f === 'lobby') return lobby(); if (f === 'final') return final();
   hud(); const e = S.k + f + JSON.stringify(S.rasp) + S.j.map(p => p.on).join(); if (e === ecranNou) return; ecranNou = e;
   if (alegF) { ecran.innerHTML = ''; alegere(); } else if (S.q && f !== 'rez') intrebare(); else ecran.innerHTML = '';
-  if (alegF || f === 'rez') requestAnimationFrame(() => harta.marja(sus.offsetHeight + 8, Math.min(innerWidth > 760 ? 150 : 210, innerHeight * .3)));
+  if (alegF) requestAnimationFrame(() => harta.marja(sus.offsetHeight + 8, Math.min(jos.offsetHeight + 8, innerHeight * .4)));
 }
 
 // cronometrul

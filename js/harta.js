@@ -143,7 +143,7 @@ export async function creeazaHarta(canvas, etichete, geo, laApasare) {
       l.push(pune(M[f], x, SUS, z, casa ? .62 + r() * .1 : 1 + r() * .4, casa ? (r() * 4 | 0) * 1.571 + .2 : r() * 6)); }
     const ob = obiect(uneste(l)); g.add(corp, lin, ob); sc.add(g);
     if (b.nume === 'Neukölln') { const pal = obiect(pune(M.windmill, 0, 0, 0, .62, -Math.PI / 2), .02); pal.position.set(s[0], SUS + 1.4, s[1] + .55); g.add(pal); g.userData.pale = pal; }
-    const et = document.createElement('div'); et.className = 'eticheta'; et.innerHTML = '<b></b><i></i>'; et.firstChild.textContent = b.nume.split('-')[0].replace('Friedrichshain', 'Kreuzberg'); etichete.append(et);
+    const et = document.createElement('div'); et.className = 'eticheta'; et.innerHTML = '<b></b><i></i>'; et.firstChild.textContent = b.nume.split('-')[0]; etichete.append(et);
     return { g, sus, lat, et, corp, baza, cetate: null, steag: null, cheie: '', y: 0, culoare: new T.Color(NEUTRU) };
   });
   // bărcuțe pe apă
