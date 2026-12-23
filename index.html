@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cucerește Berlinul – joc de cultură generală</title>
+<meta name="description" content="Joc online de cultură generală pentru 2–4 prieteni: răspunzi, cucerești cartierele Berlinului și asediezi cetățile celorlalți.">
+<meta property="og:title" content="Cucerește Berlinul">
+<meta property="og:description" content="Joc online de cultură generală pentru 2–4 prieteni. Intră cu codul camerei și cucerește harta!">
+<meta name="theme-color" content="#4fb0e4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M8 50 4 18l14 12L32 10l14 20 14-12-4 32z' fill='%23ffc928' stroke='%23241726' stroke-width='5' stroke-linejoin='round'/></svg>">
+<link rel="preload" href="fonturi/fredoka-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="harta" aria-hidden="true"></canvas>
+<div id="etichete" aria-hidden="true"></div>
+<header id="sus" hidden></header>
+<div id="anunt" role="status" aria-live="polite"></div>
+<footer id="jos" hidden></footer>
+<main id="ecran"><div class="card incarca"><p>Se construiește Berlinul…</p></div></main>
+<dialog id="reguli" aria-labelledby="rt">
+  <h2 id="rt">Cum se joacă</h2>
+  <ol>
+    <li><b>Cetatea.</b> Fiecare își alege un Bezirk pentru cetate. Ea valorează 1000 de puncte și are 3 turnuri.</li>
+    <li><b>Expansiunea.</b> Toți primesc aceeași întrebare cu răspuns numeric. Cel mai apropiat ia 2 Bezirke libere, al doilea ia 1. Fiecare valorează 200 de puncte. La egalitate decide viteza.</li>
+    <li><b>Războiul.</b> Sunt 4 runde. Când îți vine rândul, ataci un Bezirk vecin. Tu și apărătorul primiți aceeași întrebare cu 4 variante.</li>
+    <li><b>Cine câștigă duelul?</b> Dacă răspunde corect doar atacatorul, cucerește terenul, care urcă la 400 de puncte. Dacă răspunde corect doar apărătorul, primește 100 de puncte. Dacă ambii răspund corect, decide o întrebare numerică.</li>
+    <li><b>Asediul.</b> O cetate cade după 3 turnuri dărâmate. Cât timp câștigi, asediul continuă. Turnurile dărâmate nu se mai refac.</li>
+    <li><b>Căderea cetății.</b> Cuceritorul ia toate Bezirkele învinsului, iar acesta iese din luptă.</li>
+  </ol>
+  <p>La final, cine are cele mai multe puncte primește coroana. Locurile 2 și 3 iau argintul și bronzul.</p>
+  <form method="dialog"><button class="buton">Am înțeles</button></form>
+</dialog>
+<noscript>Jocul are nevoie de JavaScript.</noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
